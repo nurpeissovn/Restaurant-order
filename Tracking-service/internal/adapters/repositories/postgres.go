@@ -12,8 +12,8 @@ type postgres struct {
 	Db *sql.DB
 }
 
-func NewUserRepository(cfg *domain.DatabaseConfig) (*postgres, error) {
-	url := fmt.Sprintf("user=%s password=%s host=%s port=%d dbname=%s sslmode=disable", cfg.User, cfg.Password, cfg.Host, cfg.Port, cfg.Database)
+func NewUserRepository(cfg *domain.Config) (*postgres, error) {
+	url := fmt.Sprintf("host=%s port=%d user=%s password=%s dbname=%s sslmode=disable", cfg.Database.Host, cfg.Database.Port, cfg.Database.User, cfg.Database.Password, cfg.Database.Database)
 	db, err := sql.Open("pgx", url)
 	if err != nil {
 		return nil, err

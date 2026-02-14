@@ -1,31 +1,30 @@
 package config
 
 import (
-	"encoding/json"
-	"fmt"
 	"os"
 	"wheres-my-pizza/Tracking-service/internal/core/domain"
+
+	"gopkg.in/yaml.v3"
 )
 
-func Load() (*domain.DatabaseConfig, error) {
+func Load() (*domain.Config, error) {
 
 	data, err := os.ReadFile("./../config.yml")
-	fmt.Println(string(data))
+	// fmt.Println(string(data))
 	if err != nil {
 		return nil, err
 	}
-	fmt.Println("passed readfile", "why")
-	var cfg domain.DatabaseConfig
-	if err := json.Unmarshal(data, &cfg); err != nil {
-		return nil, err
-	}
-	fmt.Println(cfg)
-	return &cfg, nil
+
+	return ParseYmlfile(data)
 }
 
-func ParseYmlfile(raw []byte) domain.DatabaseConfig {
+func ParseYmlfile(raw []byte) (*domain.Config, error) {
+	var res domain.Config
 
-	
+	err := yaml.Unmarshal(raw, &res)
+	if err != nil {
+		return nil, err
+	}
 
-	return 
+	return &res, nil
 }

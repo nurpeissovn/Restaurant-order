@@ -1,7 +1,6 @@
 package app
 
 import (
-	"fmt"
 	"log"
 	"net/http"
 	"wheres-my-pizza/Tracking-service/internal/adapters/repositories"
@@ -16,7 +15,6 @@ func Run() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println("passed config")
 	userRepo, err := repositories.NewUserRepository(cfg)
 	if err != nil {
 		log.Fatalf("failed to init user repository %v", err)

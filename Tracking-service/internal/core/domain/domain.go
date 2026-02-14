@@ -23,9 +23,12 @@ type Worker struct {
 	Last_seen        *time.Time `json:"last_seen"`
 }
 type DatabaseConfig struct {
-	Host     string
-	Port     int
-	User     string
-	Password string
-	Database string
+	Host     string `yaml:"host"`
+	Port     int    `yaml:"port"`
+	User     string `yaml:"user"`
+	Password string `yaml:"password"`
+	Database string `yaml:"database"`
+}
+type Config struct {
+	Database DatabaseConfig `yaml:"database"`
 }
